@@ -1,0 +1,9 @@
+.kanban-board { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; }
+.kanban-col { min-width:320px; max-width:360px; }
+.kanban-col-header { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.wip-exceeded { border:2px solid #dc3545 !important; box-shadow:0 0 0 .2rem rgba(220,53,69,.15); }
+.task-card { cursor:grab; border-left:6px solid #adb5bd; }
+.task-prio-low { border-left-color:#20c997; }
+.task-prio-medium { border-left-color:#0d6efd; }
+.task-prio-high { border-left-color:#fd7e14; }
+.task-prio-critical { border-left-color:#dc3545; }

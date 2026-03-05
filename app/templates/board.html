@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-2 mb-3">
+  <div class="col-12 col-md-6">
+    <div class="card card-body">
+      <div class="d-flex gap-2 flex-wrap">
+        <input id="q" class="form-control" placeholder="Поиск..." style="max-width: 360px;">
+        <select id="priority" class="form-select" style="max-width: 200px;">
+          <option value="">Приоритет (любой)</option>
+          <option value="low">low</option>
+          <option value="medium" selected>medium</option>
+          <option value="high">high</option>
+          <option value="critical">critical</option>
+        </select>
+        <input id="tag" class="form-control" placeholder="Тег" style="max-width: 220px;">
+        <button class="btn btn-outline-primary" onclick="Kanban.reload()">Применить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <div class="card card-body">
+      <div class="d-flex gap-2 flex-wrap">
+        <input id="newTitle" class="form-control" placeholder="Новая задача: заголовок" style="max-width: 420px;">
+        <select id="newColumn" class="form-select" style="max-width: 220px;">
+          {% for c in columns %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-success" onclick="Kanban.createTask()">Добавить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="board" class="kanban-board"></div>
+
+{% endblock %}
